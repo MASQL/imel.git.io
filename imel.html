@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Tayangg Imell ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-soft: #ffafbd;
+            --pink-deep: #ffc3a0;
+            --romantic-red: #ff4d6d;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--pink-soft), var(--pink-deep));
+            background-attachment: fixed;
+            color: #4a4a4a;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        section {
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+            padding: 30px 20px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .active { display: flex; animation: fadeIn 0.6s ease-in-out; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .btn-cute {
+            background: var(--romantic-red);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            max-width: 250px;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn-cute:active { transform: scale(0.95); }
+
+        .booth-strip {
+            background: white;
+            padding: 15px;
+            width: 100%;
+            max-width: 320px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            transform: rotate(-1deg);
+            margin-bottom: 30px;
+        }
+
+        .photo-frame {
+            width: 100%;
+            margin-bottom: 15px;
+            border: 5px solid white;
+            background: #f9f9f9;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            display: block;
+            height: auto;
+        }
+
+        .story-text {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            text-align: left;
+            padding: 15px 5px;
+            border-top: 1px dashed #ccc;
+            line-height: 1.5;
+        }
+
+        .heart-bg {
+            position: fixed;
+            pointer-events: none;
+            z-index: 99;
+            font-size: 20px;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="laguCinta" loop preload="auto">
+        <source src="bs.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <section id="pembuka" class="active">
+        <div class="glass-card">
+            <h1 style="font-family: 'Permanent Marker'; color: var(--romantic-red);">Halo Sayang Imell... ✨</h1>
+            <p>Aku tau kamu lagi badmood. Ini buat kamu, biar moodnya balik lagi ya? ❤️</p>
+            <div onclick="mulaiSemuanya()" style="font-size: 80px; cursor: pointer; margin: 20px 0; display: inline-block; animation: bounce 2s infinite;">🎞️</div>
+            <p style="font-size: 0.9em; color: #888;">(Sentuh logo memories di atas ya!)</p>
+        </div>
+    </section>
+
+    <section id="kata-kata">
+        <div class="glass-card">
+            <h2 style="color: var(--romantic-red);">Our Journey ❤️</h2>
+            <p id="counter" style="font-weight: bold; color: var(--romantic-red);"></p>
+            <p>Sejak <b>11 Agustus 2024</b>, banyak banget yang udah kita lewatin. Dari tawa sampe tengkar hebat yang bikin capek.</p>
+            <p>Tapi Imell, tau gak? Sebanyak apa pun kita berantem, aku nggak pernah punya niat buat mundur. Aku tetep di sini buat Tayangg.</p>
+            <h3 style="font-family: 'Permanent Marker'; font-size: 1.5rem; color: var(--romantic-red);">I Love You So Much</h3>
+            <button class="btn-cute" onclick="kePage(3)">Lihat Kenangan Kita 🐾</button>
+        </div>
+    </section>
+
+    <section id="kenangan">
+        <div class="booth-strip">
+            <div class="photo-frame"><img src="1.jpeg" alt="Mirror Selfie"></div>
+            <div class="photo-frame"><img src="2.jpeg" alt="Boncengan"></div>
+            <div class="photo-frame"><img src="3.jpeg" alt="Filter Lucu"></div>
+            <div class="photo-frame"><img src="4.jpeg" alt="Kenangan Tangan"></div>
+            <div class="photo-frame"><img src="5.jpeg" alt="Genggam Tangan"></div>
+            <div class="photo-frame"><img src="6.jpeg" alt="Foto Sekolah"></div>
+            <div class="photo-frame"><img src="7.jpeg" alt="Jajan Bareng"></div>
+            
+            <div class="story-text">
+                Inget gak pas aku dari Bengkulu nekat ke Surabaya cuma buat nemuin Tayangg? Jemput sekolah, nungguin latihan dance, terus kita jajan bareng...<br><br>
+                Trus kejadian hampir ketabrak truk gara-gara nerobos lampu merah! Wkwk, kocak sekaligus deg-degan banget kalau diinget lagi. Tapi semua itu berharga karena bareng kamu.
+            </div>
+        </div>
+        <button class="btn-cute" onclick="kePage(4)">Ada satu lagi... 🧸</button>
+    </section>
+
+    <section id="pertanyaan">
+        <div class="glass-card">
+            <h2>Pertanyaan Terakhir...</h2>
+            <p>Setelah semua ini, Tayangg sayang aku ga? Moodnya udah balik kan? ❤️</p>
+            <button class="btn-cute" style="background: #28a745;" onclick="jawab(true)">Iya Sayang! ❤️</button>
+            <button class="btn-cute" style="background: #dc3545;" id="btnNo" onmouseover="pindahTombol()" onclick="pindahTombol()">Gak! 😜</button>
+        </div>
+    </section>
+
+    <script>
+        const audio = document.getElementById('laguCinta');
+
+        function updateCounter() {
+            const start = new Date('2024-08-11'); // Tanggal jadian kamu
+            const now = new Date();
+            const diffTime = Math.abs(now - start);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+            document.getElementById('counter').innerHTML = `Sudah ${diffDays} Hari Bersama ✨`;
+        }
+        updateCounter();
+
+        // INI KUNCINYA: Fungsi ini dijalankan lewat tombol logo memories di halaman pembuka
+        function mulaiSemuanya() {
+            // Paksa audio berputar di Mobile/Desktop
+            audio.play().then(() => {
+                console.log("Audio playing");
+            }).catch(e => {
+                console.log("Play failed, user likely needs to interact directly with audio element or browser blocked it.");
+            });
+            kePage(2); // Langsung ke halaman kata-kata setelah klik logo memories
+        }
+
+        function kePage(n) {
+            const sections = ['pembuka', 'kata-kata', 'kenangan', 'pertanyaan'];
+            sections.forEach(s => document.getElementById(s).classList.remove('active'));
+            document.getElementById(sections[n-1]).classList.add('active');
+            window.scrollTo(0,0); // Scroll ke atas setiap pindah halaman
+            if(n === 2 || n === 4) spawnHearts(); // Hearts muncul di halaman kata-kata dan pertanyaan
+        }
+
+        function jawab(isYes) {
+            if(isYes) {
+                Swal.fire({
+                    title: 'Yeayyy! ❤️',
+                    text: 'Makasih ya Imell sayang. Moodnya jangan jelek lagi ya! Aku selalu ada buat kamu.',
+                    // GIF yang kamu minta:
+                    imageUrl: 'https://tse4.mm.bing.net/th/id/OIP.e6tW3TRqapjKBfKVWyDrigHaHa?pid=Api&P=0&h=220', 
+                    imageWidth: 200,
+                    confirmButtonText: 'Kabari Aku ❤️',
+                    confirmButtonColor: '#25d366'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        const pesan = "Mood aku udah baikan sayang! Makasih ya webnya lucu banget ❤️";
+                        window.location.href = `https://api.whatsapp.com/send?phone=6285369954235&text=${encodeURIComponent(pesan)}`;
+                    }
+                });
+            }
+            // Tombol 'Gak' akan lari-lari, jadi tidak ada tindakan Swal.fire untuk 'Gak'
+        }
+
+        // Fitur lucu: Tombol "Gak" yang lari-lari
+        function pindahTombol() {
+            const btn = document.getElementById('btnNo');
+            const sections = document.getElementById('pertanyaan');
+            // Pastikan tombol tetap di dalam section pertanyaan
+            const sectionRect = sections.getBoundingClientRect();
+
+            let x = Math.random() * (sectionRect.width - btn.offsetWidth);
+            let y = Math.random() * (sectionRect.height - btn.offsetHeight);
+
+            // Sesuaikan koordinat relatif terhadap section
+            btn.style.position = 'absolute';
+            btn.style.left = `${x}px`;
+            btn.style.top = `${y}px`;
+        }
+
+
+        function spawnHearts() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const h = document.createElement('div');
+                    h.className = 'heart-bg'; h.innerHTML = '❤️';
+                    h.style.left = Math.random() * 90 + 'vw';
+                    h.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(h);
+                    setTimeout(() => h.remove(), 3000);
+                }, i * 200);
+            }
+        }
+    </script>
+</body>
+</html>
